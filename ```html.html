@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>YbaiTech Market - Ngaoundéré</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #4B0082, #FFD700);
+    background-size: 400% 400%;
+    animation: backgroundAnim 15s ease infinite;
+}
+
+/* Animation dégradé arrière-plan */
+@keyframes backgroundAnim {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Animation dorée pour header et titres */
+@keyframes doreAnim {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Header doré clignotant */
+header {
+    background: linear-gradient(270deg, #FFD700, #FFDF00, #FFC700, #FFD700);
+    background-size: 600% 600%;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: doreAnim 5s ease infinite;
+}
+header h1 { margin:0; font-size:40px; letter-spacing:2px; text-shadow:1px 1px 3px rgba(0,0,0,0.4);}
+header p { margin:5px 0; font-weight:500; }
+
+/* Menu */
+nav { background:#222; padding:12px 0; text-align:center; }
+nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#FFD700; text-shadow:0 0 8px #FFD700; }
+
+/* Formulaire produit */
+#formProduit {
+    background:white; padding:20px; margin:25px auto; width:350px;
+    border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    transition: transform 0.3s;
+}
+#formProduit:hover { transform: scale(1.02); }
+#formProduit input, #formProduit select { width:100%; margin:8px 0; padding:10px; border-radius:8px; border:1px solid #ddd; font-size:15px; }
+#formProduit button { background:#FFD700; color:#222; border:none; padding:12px; cursor:pointer; border-radius:10px; width:100%; font-size:16px; font-weight:bold; transition:0.3s; }
+#formProduit button:hover { background:#FFC700; }
+
+/* Bouton Ajouter Image */
+#addImageBtn {
+    background:#FFD700; color:#222; border:none; padding:10px; width:100%; border-radius:10px;
+    cursor:pointer; font-weight:bold; margin-bottom:8px; transition:0.3s;
+}
+#addImageBtn:hover { background:#FFC700; }
+
+/* Aperçu image */
+#imagePreview { display:block; margin:10px auto; width:150px; height:150px; object-fit:cover; border-radius:10px; border:1px solid #ccc; }
+
+/* Filtre catégories */
+#filtre { margin:15px auto; text-align:center; }
+#filtre select { padding:10px; font-size:16px; border-radius:8px; border:1px solid #ccc; }
+
+/* Produits */
+.produits { display:flex; flex-wrap:wrap; justify-content:center; padding:20px; }
+.produit { background:white; padding:15px; margin:15px; width:230px; text-align:center; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; }
+.produit:hover { transform:translateY(-5px); box-shadow:0 12px 25px rgba(255,215,0,0.5); }
+.produit img { width:100%; height:180px; object-fit:cover; border-radius:12px; }
+.produit h3 { margin:12px 0 5px; font-size:18px; color:#333; background:linear-gradient(90deg,#FFD700,#FFC700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:doreAnim 3s ease infinite; }
+.produit p { margin:5px 0; color:#555; }
+.produit button { background:#25D366; color:white; border:none; padding:10px; cursor:pointer; border-radius:8px; width:100%; margin-top:8px; font-weight:bold; transition:0.3s; }
+.produit button:hover { background:#1ebe57; }
+
+/* Footer */
+footer { background:#222; color:white; text-align:center; padding:18px; margin-top:30px; font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛒 YbaiTech Market</h1>
+<p>Marché local - Ngaoundéré</p>
+<p>Téléphones • Habits • Chaussures • Gadgets</p>
+</header>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#formProduit">Vendre</a>
+<a href="#produitsSection">Produits</a>
+</nav>
+
+<!-- Formulaire produit avec bouton Ajouter Image -->
+<div id="formProduit">
+<h2>Ajouter un produit</h2>
+<input type="text" id="nomProduit" placeholder="Nom du produit">
+<input type="text" id="prixProduit" placeholder="Prix en FCFA">
+<select id="categorieProduit">
+<option value="Tous">Catégorie</option>
+<option value="Téléphone">Téléphone</option>
+<option value="Habits">Habits</option>
+<option value="Chaussures">Chaussures</option>
+<option value="Autre">Autre</option>
+</select>
+<input type="text" id="contactVendeur" placeholder="Téléphone ou WhatsApp (ex: 2376XXXXXXXX)">
+
+<button id="addImageBtn" onclick="document.getElementById('imageProduit').click()">Ajouter une image</button>
+<input type="file" id="imageProduit" accept="image/*" style="display:none;" onchange="previewImage(event)">
+<img id="imagePreview" src="https://via.placeholder.com/150" alt="Aperçu image produit">
+
+<button onclick="ajouterProduit()">Ajouter Produit</button>
+</div>
+
+<div id="filtre">
+<label>Filtrer par catégorie :</label>
+<select id="filtreCategorie" onchange="afficherProduits()">
+<option value="Tous">Tous</option>
+<option value="Téléphone">Téléphone</option>
+<option value="Habits">Habits</option>
+<option value="Chaussures">Chaussures</option>
+<option value="Autre">Autre</option>
+</select>
+</div>
+
+<div class="produits" id="produitsSection">
+<h2>Produits disponibles</h2>
+</div>
+
+<footer>
+<p>© 2026 YbaiTech Market - Ngaoundéré</p>
+</footer>
+
+<script>
+let produits = [];
+
+function previewImage(event){
+    const preview = document.getElementById('imagePreview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function ajouterProduit(){
+    let nom = document.getElementById("nomProduit").value;
+    let prix = document.getElementById("prixProduit").value;
+    let cat = document.getElementById("categorieProduit").value;
+    let contact = document.getElementById("contactVendeur").value;
+    let imageInput = document.getElementById("imageProduit");
+
+    if(nom && prix && contact){
+        let produit = {nom:nom, prix:prix, categorie:cat, contact:contact};
+        if(imageInput.files.length > 0){
+            produit.image = URL.createObjectURL(imageInput.files[0]);
+        } else {
+            produit.image = 'https://via.placeholder.com/200';
+        }
+        produits.push(produit);
+        afficherProduits();
+
+        document.getElementById("nomProduit").value = "";
+        document.getElementById("prixProduit").value = "";
+        document.getElementById("contactVendeur").value = "";
+        document.getElementById("imageProduit").value = "";
+        document.getElementById("imagePreview").src = 'https://via.placeholder.com/150';
+        alert("Produit ajouté !");
+    } else {
+        alert("Veuillez remplir tous les champs !");
+    }
+}
+
+function afficherProduits(){
+    let section = document.getElementById("produitsSection");
+    section.innerHTML = "<h2>Produits disponibles</h2>";
+    let filtre = document.getElementById("filtreCategorie").value;
+
+    produits.forEach(p=>{
+        if(filtre==="Tous" || p.categorie===filtre){
+            let div = document.createElement("div");
+            div.className = "produit";
+            div.innerHTML = `
+                <img src="${p.image}">
+                <h3>${p.nom}</h3>
+                <p>Catégorie : ${p.categorie}</p>
+                <p>Prix : ${p.prix} FCFA</p>
+                <p>Contact : ${p.contact}</p>
+                <button onclick="contactWhatsApp('${p.contact}','${p.nom}')">Contacter le vendeur</button>
+            `;
+            section.appendChild(div);
+        }
+    });
+}
+
+function contactWhatsApp(numero, produit){
+    let message = `Bonjour, je suis intéressé par votre produit: ${produit}`;
+    let url = `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+    window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
